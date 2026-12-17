@@ -36,7 +36,7 @@ kubectl -n mateapp get pods -l app=todoapp-http-check -o wide
 kubectl -n mateapp logs -l app=todoapp-http-check --prefix --timestamps --tail=10
 ```
 
-The DaemonSet runs one Pod per eligible node. Each Pod logs `OK` for a 2xx response or `ERROR` with the HTTP status or curl exit code. It waits five seconds after each check before trying again. Add `--follow` to the logs command to watch new entries.
+The DaemonSet runs one Pod per eligible node. Each Pod starts a request every five seconds and logs `OK` for a 2xx response or `ERROR` with the HTTP status or curl exit code. Add `--follow` to the logs command to watch new entries.
 
 ## Check the CronJob, its Jobs and their Pods
 

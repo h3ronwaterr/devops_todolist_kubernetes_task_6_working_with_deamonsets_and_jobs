@@ -27,6 +27,8 @@ spec:
             - |
               url=http://todoapp-service.todoapp.svc/api/health
               while true; do
+                sleep 5 &
+                interval_pid=$!
                 if status=$(curl -sS --connect-timeout 2 --max-time 4 -o /dev/null -w '%{http_code}' "$url"); then
                   case "$status" in
                     2[0-9][0-9]) printf 'OK %s HTTP %s\n' "$url" "$status" ;;
@@ -35,5 +37,5 @@ spec:
                 else
                   printf 'ERROR %s curl exit %s\n' "$url" "$?" >&2
                 fi
-                sleep 5
+                wait "$interval_pid"
               done
